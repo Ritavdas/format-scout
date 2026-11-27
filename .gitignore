@@ -1,0 +1,8 @@
+.DS_Store
+__pycache__/
+tmp_videos/
+artifacts/
+data/
+decisions.tsv
+index.html
+hub-standalone.html
