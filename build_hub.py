@@ -780,7 +780,7 @@ def build_hub(days: list[dict], base_dir: Path, mode: str) -> str:
     <div class="kpi-row">
       <div class="kpi">
         <div class="kpi-val">{total_visual}</div>
-        <div class="kpi-lbl">Visual strips (27 frames)</div>
+        <div class="kpi-lbl">Visual strips ({total_visual * 3} frames)</div>
       </div>
       <div class="kpi">
         <div class="kpi-val">{total_bot}</div>
@@ -971,7 +971,8 @@ def main() -> int:
     ap.add_argument("--web-dir", type=Path, default=here / "docs")
     args = ap.parse_args()
 
-    files = sorted(args.data_dir.glob("*.json"))
+    import re
+    files = sorted(f for f in args.data_dir.glob("*.json") if re.match(r"^\d{4}-\d{2}-\d{2}\.json$", f.name))
     if not files:
         raise SystemExit(f"No daily JSON files found in {args.data_dir}")
     days = [json.loads(f.read_text(encoding="utf-8")) for f in files]

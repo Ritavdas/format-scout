@@ -2,6 +2,7 @@
 __pycache__/
 tmp_videos/
 artifacts/
+clips/
 data/
 decisions.tsv
 /index.html
