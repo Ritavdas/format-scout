@@ -1,0 +1,1348 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Daily Video Ideas · Format Studio</title>
+<style>
+  :root {
+    color-scheme: dark light;
+    --s-card: var(--card, #15171c);
+    --s-elev: var(--secondary, rgba(255,255,255,0.055));
+    --s-fg: var(--foreground, #f3f4f6);
+    --s-muted: var(--muted-foreground, #9ca3af);
+    --s-border: var(--border, rgba(255,255,255,0.12));
+    --s-primary: var(--primary, #60a5fa);
+    --s-success: var(--success, #34d399);
+    --s-warn: var(--warning, #fbbf24);
+    --s-accent: var(--accent, #a78bfa);
+    --s-radius: var(--radius, 12px);
+    --s-sans: var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
+    --s-mono: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    font-family: var(--s-sans);
+    color: var(--s-fg);
+    line-height: 1.45;
+    background: #0c0e13; min-height: 100%;
+  }
+  .hub {
+    width: 100%;
+    max-width: 920px; margin: 0 auto; padding: 24px 16px 64px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .hero {
+    background: var(--s-card);
+    border: 1px solid var(--s-border);
+    border-radius: var(--s-radius);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .hero-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .hero h1 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 750;
+    letter-spacing: -0.02em;
+  }
+  .sub {
+    margin: 3px 0 0;
+    font-size: 12px;
+    color: var(--s-muted);
+  }
+  .live-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 11px;
+    border-radius: 999px;
+    background: var(--s-elev);
+    border: 1px solid var(--s-border);
+    font-size: 11.5px;
+    text-decoration: none;
+    color: var(--s-fg);
+  }
+  .live-chip strong { color: var(--s-primary); }
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--s-success);
+    flex-shrink: 0;
+  }
+
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .kpi {
+    padding: 10px 12px;
+    border-radius: 9px;
+    background: var(--s-elev);
+    border: 1px solid var(--s-border);
+  }
+  .kpi-val {
+    font-size: 18px;
+    font-weight: 750;
+    font-family: var(--s-mono);
+    line-height: 1.1;
+  }
+  .kpi-lbl {
+    font-size: 11px;
+    color: var(--s-muted);
+    margin-top: 3px;
+  }
+
+  .day-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 10px;
+    border-top: 1px solid var(--s-border);
+  }
+  .day-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+  .day-pill {
+    appearance: none;
+    border: 1px solid var(--s-border);
+    background: var(--s-elev);
+    color: var(--s-fg);
+    padding: 5px 10px;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  .day-pill.active {
+    border-color: var(--s-primary);
+    background: rgba(96, 165, 250, 0.14);
+  }
+  .day-date { font-family: var(--s-mono); font-weight: 650; }
+  .day-count { font-size: 11px; color: var(--s-muted); }
+  .next-drop {
+    font-size: 11px;
+    font-family: var(--s-mono);
+    color: var(--s-muted);
+  }
+
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .tab {
+    appearance: none;
+    border: 1px solid var(--s-border);
+    background: var(--s-card);
+    color: var(--s-fg);
+    padding: 6px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .tab.active {
+    background: var(--s-primary);
+    color: #0b0d12;
+    border-color: transparent;
+  }
+  .tool-right {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+  .search {
+    background: var(--s-card);
+    border: 1px solid var(--s-border);
+    color: var(--s-fg);
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: 12px;
+    width: 175px;
+    font-family: var(--s-sans);
+  }
+  .export-btn {
+    appearance: none;
+    border: 1px solid var(--s-border);
+    background: var(--s-elev);
+    color: var(--s-fg);
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-size: 11.5px;
+    font-family: var(--s-mono);
+    cursor: pointer;
+  }
+  .toast {
+    font-size: 11.5px;
+    font-family: var(--s-mono);
+    color: var(--s-success);
+    min-height: 15px;
+  }
+
+  .visual-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .card {
+    background: var(--s-card);
+    border: 1px solid var(--s-border);
+    border-radius: var(--s-radius);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+  }
+  .card.featured {
+    border-color: rgba(251, 191, 36, 0.55);
+  }
+  .hidden { display: none !important; }
+
+  .card-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .pill {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2.5px 8px;
+    border-radius: 999px;
+    border: 1px solid var(--s-border);
+    background: var(--s-elev);
+  }
+  .pill.mono { font-family: var(--s-mono); color: var(--s-muted); }
+  .feat-pill {
+    background: rgba(251, 191, 36, 0.16);
+    border-color: rgba(251, 191, 36, 0.5);
+    color: var(--s-warn);
+  }
+  .plat-ig { border-color: rgba(244, 114, 182, 0.45); color: #f472b6; }
+  .plat-yt { border-color: rgba(248, 113, 113, 0.45); color: #f87171; }
+  .ver-line {
+    font-size: 11px;
+    font-family: var(--s-mono);
+    color: var(--s-success);
+  }
+
+  .card-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .card-head h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 720;
+    letter-spacing: -0.01em;
+  }
+  .meta {
+    margin: 2px 0 0;
+    font-size: 12px;
+    color: var(--s-muted);
+  }
+  .head-links {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .link-pill {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--s-primary);
+    text-decoration: none;
+    padding: 5px 9px;
+    border-radius: 8px;
+    border: 1px solid var(--s-border);
+    background: var(--s-elev);
+    white-space: nowrap;
+  }
+  .link-pill.muse {
+    color: var(--s-warn);
+    border-color: rgba(251, 191, 36, 0.4);
+  }
+  .link-pill:hover { text-decoration: underline; }
+
+  .strip {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .frame {
+    margin: 0;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--s-border);
+    background: #0c0e13;
+    cursor: zoom-in;
+    display: flex;
+    flex-direction: column;
+  }
+  .strip.portrait .frame img { width: 100%; aspect-ratio: 9 / 14; object-fit: cover; display: block; }
+  .strip.landscape .frame img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
+  .strip.square .frame img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block; }
+  .frame figcaption {
+    display: flex;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 5px 7px;
+    font-size: 10.5px;
+    color: var(--s-muted);
+    border-top: 1px solid var(--s-border);
+  }
+  .frame .ts { font-family: var(--s-mono); color: var(--s-fg); font-weight: 650; }
+
+  .kicker {
+    display: block;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--s-muted);
+    margin-bottom: 3px;
+  }
+  .why-band {
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: var(--s-elev);
+    border: 1px solid var(--s-border);
+  }
+  .why-band p, .beat p, .recipe-col p { margin: 0; font-size: 12.5px; }
+  .beats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .beat {
+    padding: 9px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--s-border);
+  }
+
+  .idea-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 10px;
+    padding-top: 9px;
+    border-top: 1px solid var(--s-border);
+  }
+  .recipe-col {
+    flex: 1 1 360px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .note-input {
+    width: 100%;
+    padding: 6px 9px;
+    border-radius: 7px;
+    border: 1px solid var(--s-border);
+    background: var(--s-elev);
+    color: var(--s-fg);
+    font-size: 12px;
+    font-family: var(--s-sans);
+  }
+  .actions {
+    display: flex;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .act-btn {
+    appearance: none;
+    border: 1px solid var(--s-border);
+    background: var(--s-elev);
+    color: var(--s-fg);
+    padding: 6px 11px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .act-btn.sm { padding: 4px 8px; font-size: 11px; }
+  .act-btn.selected[data-act="queue"] { background: var(--s-success); color: #0b0d12; border-color: transparent; }
+  .act-btn.selected[data-act="save"] { background: var(--s-primary); color: #0b0d12; border-color: transparent; }
+  .act-btn.selected[data-act="pass"] { background: var(--s-warn); color: #0b0d12; border-color: transparent; }
+
+  .bot-drop {
+    margin-top: 16px;
+    padding: 16px;
+    background: var(--s-card);
+    border: 1px solid var(--s-border);
+    border-radius: var(--s-radius);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .section-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .section-head h2 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+  }
+  .bot-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .bot-card {
+    padding: 12px;
+    border-radius: 9px;
+    background: var(--s-elev);
+    border: 1px solid var(--s-border);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .bot-card-top { display: flex; flex-wrap: wrap; gap: 5px; }
+  .bot-card h4 { margin: 2px 0 0; font-size: 14px; font-weight: 700; }
+  .bot-creator { margin: 0; font-size: 11.5px; color: var(--s-muted); font-family: var(--s-mono); }
+  .bot-sum { margin: 0; font-size: 12px; flex: 1; }
+  .bot-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-top: 4px;
+    padding-top: 6px;
+    border-top: 1px solid var(--s-border);
+  }
+  .link-mini { font-size: 11px; color: var(--s-primary); text-decoration: none; font-weight: 600; }
+  .link-mini:hover { text-decoration: underline; }
+  .mini-acts { display: flex; gap: 4px; }
+
+  .empty-state {
+    padding: 28px 16px;
+    text-align: center;
+    background: var(--s-card);
+    border: 1px dashed var(--s-border);
+    border-radius: var(--s-radius);
+    color: var(--s-muted);
+    font-size: 13px;
+  }
+
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.86);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 9999;
+    cursor: zoom-out;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox-inner {
+    max-width: 92%;
+    max-height: 90%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+  .lightbox img {
+    max-width: 100%;
+    max-height: 560px;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.2);
+  }
+  .lightbox-cap {
+    font-size: 12px;
+    color: #e5e7eb;
+    font-family: var(--s-mono);
+  }
+
+  @media (max-width: 560px) {
+    .kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .beats { grid-template-columns: 1fr; }
+    .bot-grid { grid-template-columns: 1fr; }
+    .search { width: 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="hub">
+  <header class="hero">
+    <div class="hero-row">
+      <div>
+        <h1>Daily Video Ideas Studio</h1>
+        <p class="sub">Real frame-verified creative formats from Instagram Reels, YouTube Shorts, Muse deep-dives, and Format Scout Bot</p>
+      </div>
+      <a class="live-chip" href="https://grok.com/bot/96eed523-adda-403c-90d1-df82b5f85a4b" target="_blank" rel="noopener noreferrer">
+        <span class="dot"></span>
+        <strong>Format Scout ↗</strong>
+        <span>· Daily 8:00 PM IST</span>
+      </a>
+    </div>
+
+    <div class="kpi-row">
+      <div class="kpi">
+        <div class="kpi-val">9</div>
+        <div class="kpi-lbl">Visual strips (27 frames)</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-val">6</div>
+        <div class="kpi-lbl">Grok Bot cloud picks</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-val" id="kpi-queued">0</div>
+        <div class="kpi-lbl">Queued to shoot</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-val">1</div>
+        <div class="kpi-lbl">Daily drops archived</div>
+      </div>
+    </div>
+
+    <div class="day-strip">
+      <div class="day-pills">
+        <button type="button" class="day-pill active" data-day="2026-11-27" onclick="selectDay('2026-11-27')"><span class="day-date">2026-11-27</span><span class="day-count">15 ideas</span></button>
+      </div>
+      <span class="next-drop">Next auto drop: tomorrow 8:00 PM IST · Live · Day 1 Page published (6 picks)</span>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <div class="tabs" role="tablist">
+      <button type="button" class="tab active" data-filter="all" onclick="setFilter('all')">All (15)</button>
+      <button type="button" class="tab" data-filter="instagram_reels" onclick="setFilter('instagram_reels')">IG Reels</button>
+      <button type="button" class="tab" data-filter="youtube_shorts" onclick="setFilter('youtube_shorts')">YT Shorts</button>
+      <button type="button" class="tab" data-filter="bot" onclick="setFilter('bot')">Bot Drop (6)</button>
+      <button type="button" class="tab" data-filter="queue" onclick="setFilter('queue')">Shoot Queue (<span id="tab-q">0</span>)</button>
+    </div>
+    <div class="tool-right">
+      <input type="search" class="search" id="search" placeholder="Filter formats, tools..." oninput="applyFilters()" />
+      <button type="button" class="export-btn" onclick="copyShootList()">Copy Shoot Queue</button>
+    </div>
+  </div>
+  <div id="toast" class="toast" aria-live="polite"></div>
+
+  
+        <div class="day-pane " data-day-pane="2026-11-27">
+          <div class="visual-stack">
+            
+            <article class="card featured" data-day="2026-11-27" data-id="ig-narrated-comic" data-platform="instagram_reels" data-effort="Still Panels" data-search="narrated comic (photo-roman) still-panel photo-roman @jordanboltondesign cinnamon bun - comic/music/narration by me (32 still panels, 2.35s avg hold) breaks every fast-cut rule: only 32 static frames in 78 seconds. stillness hands 100% of attention to the voice and specific small details. pick one true aiw moment (like the 5-4 vote), lock one flat palette + line weight, edit one detail per diptych instead of regenerating, test as a carousel first, then cut to your voiceover. still panels muse deep-dive" data-kind="visual">
+              <div class="card-top">
+                <div class="badges">
+                  <span class="pill feat-pill">Featured · Muse</span>
+                  <span class="pill plat-ig">Instagram Reels</span>
+                  <span class="pill">Still Panels</span>
+                  <span class="pill mono">78s</span>
+                </div>
+                <span class="ver-line">URL live · 3 real frames · 1.18M plays · 32 still frames</span>
+              </div>
+
+              <div class="card-head">
+                <div class="head-copy">
+                  <h3>Narrated Comic (Photo-Roman)</h3>
+                  <p class="meta"><strong>@jordanboltondesign</strong> · Cinnamon Bun - comic/music/narration by me (32 still panels, 2.35s avg hold)</p>
+                </div>
+                <div class="head-links"><a class="link-pill muse" href="https://muse.ai/thread/c7ce41b7-c942-4eb6-95ea-d4677c5d7a00" target="_blank" rel="noopener noreferrer">Muse notes ↗</a><a class="link-pill" href="https://www.instagram.com/reel/DfudPG3MFHf/" target="_blank" rel="noopener noreferrer">Watch original ↗</a></div>
+              </div>
+
+              <div class="strip square">
+                <figure class="frame" onclick="openLightbox(this)">
+                      <img src="frames/ig-narrated-comic-f1.jpg" alt="Narrated Comic (Photo-Roman) — Memory pause (0:29)" />
+                      <figcaption><span class="ts">0:29</span><span>Memory pause</span></figcaption>
+                    </figure><figure class="frame" onclick="openLightbox(this)">
+                      <img src="frames/ig-narrated-comic-f2.jpg" alt="Narrated Comic (Photo-Roman) — Diptych A (0:46)" />
+                      <figcaption><span class="ts">0:46</span><span>Diptych A</span></figcaption>
+                    </figure><figure class="frame" onclick="openLightbox(this)">
+                      <img src="frames/ig-narrated-comic-f3.jpg" alt="Narrated Comic (Photo-Roman) — Diptych B (00:29) (0:55)" />
+                      <figcaption><span class="ts">0:55</span><span>Diptych B (00:29)</span></figcaption>
+                    </figure>
+              </div>
+
+              <div class="why-band">
+                <span class="kicker">Why it feels different</span>
+                <p>Breaks every fast-cut rule: only 32 static frames in 78 seconds. Stillness hands 100% of attention to the voice and specific small details.</p>
+              </div>
+
+              <div class="beats">
+                <div class="beat"><span class="kicker">0–3s Open</span><p>1:1 square flat-color comic panels held dead still (1.5s to 4.9s each) with yellow outlined cinema subtitles and zero camera motion.</p></div>
+                <div class="beat"><span class="kicker">Middle Engine</span><p>Locked-camera diptychs change one tiny detail in the same frame (microwave door open -&gt; closed glowing 00:29; pause icon over a memory) so your brain fills the motion.</p></div>
+                <div class="beat"><span class="kicker">Payoff / Loop</span><p>Plain first-person voiceover carries the emotional turn over ordinary domestic frames; originally validated as a 7-slide carousel (50K likes) before turning into a reel.</p></div>
+              </div>
+
+              <div class="idea-footer">
+                <div class="recipe-col">
+                  <span class="kicker">Your 60s experiment</span>
+                  <p>Pick one true AIW moment (like the 5-4 vote), lock one flat palette + line weight, edit one detail per diptych instead of regenerating, test as a carousel first, then cut to your voiceover.</p>
+                  <input type="text" class="note-input" placeholder="Jot your twist (e.g. AIW EP17 5-4 vote, TV Head story...)" data-note-for="ig-narrated-comic" oninput="saveNote('ig-narrated-comic', this.value)" />
+                </div>
+                <div class="actions">
+                  <button type="button" class="act-btn" data-act="queue" onclick="setStatus('ig-narrated-comic','queue')">Queue</button>
+                  <button type="button" class="act-btn" data-act="save" onclick="setStatus('ig-narrated-comic','save')">Save</button>
+                  <button type="button" class="act-btn" data-act="pass" onclick="setStatus('ig-narrated-comic','pass')">Pass</button>
+                </div>
+              </div>
+            </article>
+            
+            <article class="card " data-day="2026-11-27" data-id="ig-code-kinetic" data-platform="instagram_reels" data-effort="Zero-Camera" data-search="code-rendered 3d type code-driven 3d type @ai.withphil i didn&#x27;t open a single editing app (30s 3d typography) zero human face, zero stock b-roll, zero nle timeline. a programmatic 3d camera rig and spatial typography carry all 30 seconds by themselves. render a 25-second remotion or three.js ai-news drop where one headline stat becomes a 3d extruded object that the camera orbits while counter-facts spin on rings around it. zero-camera visual scout" data-kind="visual">
+              <div class="card-top">
+                <div class="badges">
+                  
+                  <span class="pill plat-ig">Instagram Reels</span>
+                  <span class="pill">Zero-Camera</span>
+                  <span class="pill mono">30s</span>
+                </div>
+                <span class="ver-line">URL live · 3 real frames · 394K plays · Oct 2026</span>
+              </div>
+
+              <div class="card-head">
+                <div class="head-copy">
+                  <h3>Code-Rendered 3D Type</h3>
+                  <p class="meta"><strong>@ai.withphil</strong> · I didn&#x27;t open a single editing app (30s 3D typography)</p>
+                </div>
+                <div class="head-links"><a class="link-pill" href="https://www.instagram.com/reel/DerrAaVIxjl/" target="_blank" rel="noopener noreferrer">Watch original ↗</a></div>
+              </div>
+
+              <div class="strip portrait">
+                <figure class="frame" onclick="openLightbox(this)">
+                      <img src="frames/ig-code-kinetic-f1.jpg" alt="Code-Rendered 3D Type — Hook (0:02)" />
+                      <figcaption><span class="ts">0:02</span><span>Hook</span></figcaption>
+                    </figure><figure class="frame" onclick="openLightbox(this)">
+                      <img src="frames/ig-code-kinetic-f2.jpg" alt="Code-Rendered 3D Type — Turn (0:14)" />
+                      <figcaption><span class="ts">0:14</span><span>Turn</span></figcaption>
+                    </figure><figure class="frame" onclick="openLightbox(this)">
+                      <img src="frames/ig-code-kinetic-f3.jpg" alt="Code-Rendered 3D Type — Payoff (0:26)" />
+                      <figcaption><span class="ts">0:26</span><span>Payoff</span></figcaption>
+                    </figure>
+              </div>
+
+              <div class="why-band">
+                <span class="kicker">Why it feels different</span>
+                <p>Zero human face, zero stock B-roll, zero NLE timeline. A programmatic 3D camera rig and spatial typography carry all 30 seconds by themselves.</p>
+              </div>
+
+              <div class="beats">
+                <div class="beat"><span class="kicker">0–3s Open</span><p>Opens inside a bright fisheye perspective grid on a giant extruded magenta 3D letter-ruler (+10.4 M) with no talking head or camera shot.</p></div>
+                <div class="beat"><span class="kicker">Middle Engine</span><p>Continuous camera flight through dark glowing spinning text rings and live-drawn strokes, built in code without a traditional video editor (caption claims beat sync; audio not checked).</p></div>
+                <div class="beat"><span class="kicker">Payoff / Loop</span><p>Title shatters into bouncing 3D geometric physics shapes inside the grid room.</p></div>
+              </div>
+
+              <div class="idea-footer">
+                <div class="recipe-col">
+                  <span class="kicker">Your 60s experiment</span>
+                  <p>Render a 25-second Remotion or Three.js AI-news drop where one headline stat becomes a 3D extruded object that the camera orbits while counter-facts spin on rings around it.</p>
+                  <input type="text" class="note-input" placeholder="Jot your twist (e.g. AIW EP17 5-4 vote, TV Head story...)" data-note-for="ig-code-kinetic" oninput="saveNote('ig-code-kinetic', this.value)" />
+                </div>
+                <div class="actions">
+                  <button type="button" class="act-btn" data-act="queue" onclick="setStatus('ig-code-kinetic','queue')">Queue</button>
+                  <button type="button" class="act-btn" data-act="save" onclick="setStatus('ig-code-kinetic','save')">Save</button>
+                  <button type="button" class="act-btn" data-act="pass" onclick="setStatus('ig-code-kinetic','pass')">Pass</button>
+                </div>
+              </div>
+            </article>
+            
+            <article class="card " data-day="2026-11-27" data-id="ig-paper-sequence" data-platform="instagram_reels" data-effort="Physical Craft" data-search="torn-cardboard collage physical cardboard collage @camillo_sancisi hand-cut paper and cardboard stop-motion opening sequence replaces slick digital wipes with imperfect physical cardboard tears and editorial diagram lines, reading like a moving print zine rather than a template reel. print 3 key screenshots of a tech story on matte paper, rip them by hand under overhead phone light into 12 stills, and pace tv head narration over the torn reveals. physical craft visual scout" data-kind="visual">
+              <div class="card-top">
+                <div class="badges">
+                  
+                  <span class="pill plat-ig">Instagram Reels</span>
+                  <span class="pill">Physical Craft</span>
+                  <span class="pill mono">41s</span>
+                </div>
+                <span class="ver-line">URL live · 3 real frames · 185K plays · Sep 2026</span>
+              </div>
+
+              <div class="card-head">
+                <div class="head-copy">
+                  <h3>Torn-Cardboard Collage</h3>
+                  <p class="meta"><strong>@camillo_sancisi</strong> · Hand-cut paper and cardboard stop-motion opening sequence</p>
+                </div>
+                <div class="head-links"><a class="link-pill" href="https://www.instagram.com/reel/DdEVNlQuLwX/" target="_blank" rel="noopener noreferrer">Watch original ↗</a></div>
+              </div>
+
+              <div class="strip portrait">
+                <figure class="frame" onclick="openLightbox(this)">
+                      <img src="frames/ig-paper-sequence-f1.jpg" alt="Torn-Cardboard Collage — Hook (0:03)" />
+                      <figcaption><span class="ts">0:03</span><span>Hook</span></figcaption>
+                    </figure><figure class="frame" onclick="openLightbox(this)">
+                      <img src="frames/ig-paper-sequence-f2.jpg" alt="Torn-Cardboard Collage — Turn (0:20)" />
+                      <figcaption><span class="ts">0:20</span><span>Turn</span></figcaption>
+                    </figure><figure class="frame" onclick="openLightbox(this)">
+                      <img src="frames/ig-paper-sequence-f3.jpg" alt="Torn-Cardboard Collage — Payoff (0:36)" />
+                      <figcaption><span class="ts">0:36</span><span>Payoff</span></figcaption>
+                    </figure>
+              </div>
+
+              <div class="why-band">
+                <span class="kicker">Why it feels different</span>
+                <p>Replaces slick digital wipes with imperfect physical cardboard tears and editorial diagram lines, reading like a moving print zine rather than a template reel.</p>
+              </div>
+
+              <div class="beats">
+                <div class="beat"><span class="kicker">0–3s Open</span><p>Monochrome portrait cutout masked with physical torn tape and faint architectural geometry lines on a cream studio sheet.</p></div>
+                <div class="beat"><span class="kicker">Middle Engine</span><p>Corrugated cardboard strips tear across the canvas as tactile stop-motion transitions between scenes.</p></div>
+                <div class="beat"><span class="kicker">Payoff / Loop</span><p>Widens into a layered editorial collage of cut-paper mountains and floating spheres linked by hand-drawn orbit arrows.</p></div>
+              </div>
+
+              <div class="idea-footer">
+                <div class="recipe-col">
+                  <span class="kicker">Your 60s experiment</span>
+                  <p>Print 3 key screenshots of a tech story on matte paper, rip them by hand under overhead phone light into 12 stills, and pace TV Head narration over the torn reveals.</p>
+                  <input type="text" class="note-input" placeholder="Jot your twist (e.g. AIW EP17 5-4 vote, TV Head story...)" data-note-for="ig-paper-sequence" oninput="saveNote('ig-paper-sequence', this.value)" />
+                </div>
+                <div class="actions">
+                  <button type="button" class="act-btn" data-act="queue" onclick="setStatus('ig-paper-sequence','queue')">Queue</button>
+                  <button type="button" class="act-btn" data-act="save" onclick="setStatus('ig-paper-sequence','save')">Save</button>
+                  <button type="button" class="act-btn" data-act="pass" onclick="setStatus('ig-paper-sequence','pass')">Pass</button>
+                </div>
+              </div>
+            </article>
+            
+            <article class="card " data-day="2026-11-27" data-id="ig-hand-anim" data-platform="instagram_reels" data-effort="Physical Craft" data-search="cutting-mat frame sheet printed-frame hand draw @veronika.wielach fully animated by hand on printed video frames and index cards turns the tactile desk making-of process into the main visual hook instead of hiding the craft behind a clean digital export. for an aiw winner reel, print 6 frames of the pot reveal onto one grid sheet, trace the winning moment on a desk with a white paint pen for 4 seconds, then snap into live room video. physical craft visual scout" data-kind="visual">
+              <div class="card-top">
+                <div class="badges">
+                  
+                  <span class="pill plat-ig">Instagram Reels</span>
+                  <span class="pill">Physical Craft</span>
+                  <span class="pill mono">54s</span>
+                </div>
+                <span class="ver-line">URL live · 3 real frames · 127K plays · May 2026</span>
+              </div>
+
+              <div class="card-head">
+                <div class="head-copy">
+                  <h3>Cutting-Mat Frame Sheet</h3>
+                  <p class="meta"><strong>@veronika.wielach</strong> · Fully animated by hand on printed video frames and index cards</p>
+                </div>
+                <div class="head-links"><a class="link-pill" href="https://www.instagram.com/reel/DYhuAwnoOuG/" target="_blank" rel="noopener noreferrer">Watch original ↗</a></div>
+              </div>
+
+              <div class="strip portrait">
+                <figure class="frame" onclick="openLightbox(this)">
+                      <img src="frames/ig-hand-anim-f1.jpg" alt="Cutting-Mat Frame Sheet — Hook (0:04)" />
+                      <figcaption><span class="ts">0:04</span><span>Hook</span></figcaption>
+                    </figure><figure class="frame" onclick="openLightbox(this)">
+                      <img src="frames/ig-hand-anim-f2.jpg" alt="Cutting-Mat Frame Sheet — Turn (0:26)" />
+                      <figcaption><span class="ts">0:26</span><span>Turn</span></figcaption>
+                    </figure><figure class="frame" onclick="openLightbox(this)">
+                      <img src="frames/ig-hand-anim-f3.jpg" alt="Cutting-Mat Frame Sheet — Payoff (0:47)" />
+                      <figcaption><span class="ts">0:47</span><span>Payoff</span></figcaption>
+                    </figure>
+              </div>
+
+              <div class="why-band">
+                <span class="kicker">Why it feels different</span>
+                <p>Turns the tactile desk making-of process into the main visual hook instead of hiding the craft behind a clean digital export.</p>
+              </div>
+
+              <div class="beats">
+                <div class="beat"><span class="kicker">0–3s Open</span><p>Overhead shot of real hands tracing white-ink outlines onto a printed multi-frame video grid laid on a green cutting mat.</p></div>
+                <div class="beat"><span class="kicker">Middle Engine</span><p>Intercuts pencil-sketched physical index cards (like a hand-drawn currency prop) with the hand-annotated footage frames.</p></div>
+                <div class="beat"><span class="kicker">Payoff / Loop</span><p>Cuts from the overhead craft desk straight into the finished lit composite clip.</p></div>
+              </div>
+
+              <div class="idea-footer">
+                <div class="recipe-col">
+                  <span class="kicker">Your 60s experiment</span>
+                  <p>For an AIW winner reel, print 6 frames of the pot reveal onto one grid sheet, trace the winning moment on a desk with a white paint pen for 4 seconds, then snap into live room video.</p>
+                  <input type="text" class="note-input" placeholder="Jot your twist (e.g. AIW EP17 5-4 vote, TV Head story...)" data-note-for="ig-hand-anim" oninput="saveNote('ig-hand-anim', this.value)" />
+                </div>
+                <div class="actions">
+                  <button type="button" class="act-btn" data-act="queue" onclick="setStatus('ig-hand-anim','queue')">Queue</button>
+                  <button type="button" class="act-btn" data-act="save" onclick="setStatus('ig-hand-anim','save')">Save</button>
+                  <button type="button" class="act-btn" data-act="pass" onclick="setStatus('ig-hand-anim','pass')">Pass</button>
+                </div>
+              </div>
+            </article>
+            
+            <article class="card " data-day="2026-11-27" data-id="ig-procreate-mix" data-platform="instagram_reels" data-effort="Physical Craft" data-search="procreate aura over room rotoscope crayon overlay @kayleylamlamb reality ends where music begins (procreate + davinci mixed media) uses an intentionally ordinary room shot so the rough 12fps hand-drawn layer feels like an invading world rather than glossy vfx. take a raw 12-second clip of a builder opening a laptop at aiw, scribble chunky frame-by-frame highlighter outlines around the screen, and cut to one hand-lettered punchline card. physical craft visual scout" data-kind="visual">
+              <div class="card-top">
+                <div class="badges">
+                  
+                  <span class="pill plat-ig">Instagram Reels</span>
+                  <span class="pill">Physical Craft</span>
+                  <span class="pill mono">11s</span>
+                </div>
+                <span class="ver-line">URL live · 3 real frames · 603K plays · Apr 2026</span>
+              </div>
+
+              <div class="card-head">
+                <div class="head-copy">
+                  <h3>Procreate Aura Over Room</h3>
+                  <p class="meta"><strong>@kayleylamlamb</strong> · Reality ends where music begins (Procreate + DaVinci mixed media)</p>
+                </div>
+                <div class="head-links"><a class="link-pill" href="https://www.instagram.com/reel/DWqKxHNEnmz/" target="_blank" rel="noopener noreferrer">Watch original ↗</a></div>
+              </div>
+
+              <div class="strip landscape">
+                <figure class="frame" onclick="openLightbox(this)">
+                      <img src="frames/ig-procreate-mix-f1.jpg" alt="Procreate Aura Over Room — Hook (0:01)" />
+                      <figcaption><span class="ts">0:01</span><span>Hook</span></figcaption>
+                    </figure><figure class="frame" onclick="openLightbox(this)">
+                      <img src="frames/ig-procreate-mix-f2.jpg" alt="Procreate Aura Over Room — Turn (0:05)" />
+                      <figcaption><span class="ts">0:05</span><span>Turn</span></figcaption>
+                    </figure><figure class="frame" onclick="openLightbox(this)">
+                      <img src="frames/ig-procreate-mix-f3.jpg" alt="Procreate Aura Over Room — Payoff (0:10)" />
+                      <figcaption><span class="ts">0:10</span><span>Payoff</span></figcaption>
+                    </figure>
+              </div>
+
+              <div class="why-band">
+                <span class="kicker">Why it feels different</span>
+                <p>Uses an intentionally ordinary room shot so the rough 12fps hand-drawn layer feels like an invading world rather than glossy VFX.</p>
+              </div>
+
+              <div class="beats">
+                <div class="beat"><span class="kicker">0–3s Open</span><p>Plain unstyled bedroom footage of putting on headphones framed by chunky blue hand-drawn crayon swirls vibrating around the lens.</p></div>
+                <div class="beat"><span class="kicker">Middle Engine</span><p>Rough orange outlines and jagged stars lock onto the creator and furniture frame by frame as the overlay density climbs.</p></div>
+                <div class="beat"><span class="kicker">Payoff / Loop</span><p>Hard cut to a full-bleed hand-lettered green textured paper title card.</p></div>
+              </div>
+
+              <div class="idea-footer">
+                <div class="recipe-col">
+                  <span class="kicker">Your 60s experiment</span>
+                  <p>Take a raw 12-second clip of a builder opening a laptop at AIW, scribble chunky frame-by-frame highlighter outlines around the screen, and cut to one hand-lettered punchline card.</p>
+                  <input type="text" class="note-input" placeholder="Jot your twist (e.g. AIW EP17 5-4 vote, TV Head story...)" data-note-for="ig-procreate-mix" oninput="saveNote('ig-procreate-mix', this.value)" />
+                </div>
+                <div class="actions">
+                  <button type="button" class="act-btn" data-act="queue" onclick="setStatus('ig-procreate-mix','queue')">Queue</button>
+                  <button type="button" class="act-btn" data-act="save" onclick="setStatus('ig-procreate-mix','save')">Save</button>
+                  <button type="button" class="act-btn" data-act="pass" onclick="setStatus('ig-procreate-mix','pass')">Pass</button>
+                </div>
+              </div>
+            </article>
+            
+            <article class="card " data-day="2026-11-27" data-id="yt-mixedmedia" data-platform="youtube_shorts" data-effort="Physical Craft" data-search="cutout title + binary matte mixed-media subject cutout @juxlear spirited - a mixed media animation keeps real human performance intact while replacing 100% of the environment with low-framerate marker textures and graphic code backgrounds. mask out a speaker or tv head and swap the background every 4 seconds between hand-sketched marker patterns and live terminal logs matching the exact ai story. physical craft visual scout" data-kind="visual">
+              <div class="card-top">
+                <div class="badges">
+                  
+                  <span class="pill plat-yt">YouTube Shorts</span>
+                  <span class="pill">Physical Craft</span>
+                  <span class="pill mono">23s</span>
+                </div>
+                <span class="ver-line">URL live · 3 real frames · 68.9K views · Oct 2024</span>
+              </div>
+
+              <div class="card-head">
+                <div class="head-copy">
+                  <h3>Cutout Title + Binary Matte</h3>
+                  <p class="meta"><strong>@juxlear</strong> · SPIRITED - a mixed media animation</p>
+                </div>
+                <div class="head-links"><a class="link-pill" href="https://www.youtube.com/shorts/Ew4bYMW7Ns8" target="_blank" rel="noopener noreferrer">Watch original ↗</a></div>
+              </div>
+
+              <div class="strip landscape">
+                <figure class="frame" onclick="openLightbox(this)">
+                      <img src="frames/yt-mixedmedia-f1.jpg" alt="Cutout Title + Binary Matte — Hook (0:02)" />
+                      <figcaption><span class="ts">0:02</span><span>Hook</span></figcaption>
+                    </figure><figure class="frame" onclick="openLightbox(this)">
+                      <img src="frames/yt-mixedmedia-f2.jpg" alt="Cutout Title + Binary Matte — Turn (0:11)" />
+                      <figcaption><span class="ts">0:11</span><span>Turn</span></figcaption>
+                    </figure><figure class="frame" onclick="openLightbox(this)">
+                      <img src="frames/yt-mixedmedia-f3.jpg" alt="Cutout Title + Binary Matte — Payoff (0:20)" />
+                      <figcaption><span class="ts">0:20</span><span>Payoff</span></figcaption>
+                    </figure>
+              </div>
+
+              <div class="why-band">
+                <span class="kicker">Why it feels different</span>
+                <p>Keeps real human performance intact while replacing 100% of the environment with low-framerate marker textures and graphic code backgrounds.</p>
+              </div>
+
+              <div class="beats">
+                <div class="beat"><span class="kicker">0–3s Open</span><p>Hand-drawn red marker block title (&#x27;SPIRITED&#x27;) layered flat over real sunset trees with zero spoken setup.</p></div>
+                <div class="beat"><span class="kicker">Middle Engine</span><p>Subjects are rotoscoped out of live video and backed by pulsing hand-drawn blue marker veins and high-contrast red/blue binary code walls.</p></div>
+                <div class="beat"><span class="kicker">Payoff / Loop</span><p>Subject points directly into the lens with a jittering black ink silhouette outline over scrolling digits.</p></div>
+              </div>
+
+              <div class="idea-footer">
+                <div class="recipe-col">
+                  <span class="kicker">Your 60s experiment</span>
+                  <p>Mask out a speaker or TV Head and swap the background every 4 seconds between hand-sketched marker patterns and live terminal logs matching the exact AI story.</p>
+                  <input type="text" class="note-input" placeholder="Jot your twist (e.g. AIW EP17 5-4 vote, TV Head story...)" data-note-for="yt-mixedmedia" oninput="saveNote('yt-mixedmedia', this.value)" />
+                </div>
+                <div class="actions">
+                  <button type="button" class="act-btn" data-act="queue" onclick="setStatus('yt-mixedmedia','queue')">Queue</button>
+                  <button type="button" class="act-btn" data-act="save" onclick="setStatus('yt-mixedmedia','save')">Save</button>
+                  <button type="button" class="act-btn" data-act="pass" onclick="setStatus('yt-mixedmedia','pass')">Pass</button>
+                </div>
+              </div>
+            </article>
+            
+            <article class="card " data-day="2026-11-27" data-id="yt-clamp-rig" data-platform="youtube_shorts" data-effort="Camera Rig" data-search="object-locked clamp pov fixed-prop camera rig @thatfilmfool clamp rig - a unique technique for your films! achieves a disorienting perspective shift with a cheap physical clamp instead of digital tracking or ai transitions, triggering instant &#x27;how was that shot?&#x27; curiosity. clamp a phone onto the aiw cash jar, a coffee cup, or a builder&#x27;s laptop lid so the prop stays motionless dead-center while the room moves behind it. camera rig visual scout" data-kind="visual">
+              <div class="card-top">
+                <div class="badges">
+                  
+                  <span class="pill plat-yt">YouTube Shorts</span>
+                  <span class="pill">Camera Rig</span>
+                  <span class="pill mono">28s</span>
+                </div>
+                <span class="ver-line">URL live · 3 real frames · 80.7K views</span>
+              </div>
+
+              <div class="card-head">
+                <div class="head-copy">
+                  <h3>Object-Locked Clamp POV</h3>
+                  <p class="meta"><strong>@thatfilmfool</strong> · Clamp Rig - A Unique Technique for your films!</p>
+                </div>
+                <div class="head-links"><a class="link-pill" href="https://www.youtube.com/shorts/YyhNhP7TJ7Q" target="_blank" rel="noopener noreferrer">Watch original ↗</a></div>
+              </div>
+
+              <div class="strip landscape">
+                <figure class="frame" onclick="openLightbox(this)">
+                      <img src="frames/yt-clamp-rig-f1.jpg" alt="Object-Locked Clamp POV — Hook (0:02)" />
+                      <figcaption><span class="ts">0:02</span><span>Hook</span></figcaption>
+                    </figure><figure class="frame" onclick="openLightbox(this)">
+                      <img src="frames/yt-clamp-rig-f2.jpg" alt="Object-Locked Clamp POV — Turn (0:13)" />
+                      <figcaption><span class="ts">0:13</span><span>Turn</span></figcaption>
+                    </figure><figure class="frame" onclick="openLightbox(this)">
+                      <img src="frames/yt-clamp-rig-f3.jpg" alt="Object-Locked Clamp POV — Payoff (0:24)" />
+                      <figcaption><span class="ts">0:24</span><span>Payoff</span></figcaption>
+                    </figure>
+              </div>
+
+              <div class="why-band">
+                <span class="kicker">Why it feels different</span>
+                <p>Achieves a disorienting perspective shift with a cheap physical clamp instead of digital tracking or AI transitions, triggering instant &#x27;how was that shot?&#x27; curiosity.</p>
+              </div>
+
+              <div class="beats">
+                <div class="beat"><span class="kicker">0–3s Open</span><p>Opens immediately on the surreal result: a soda can frozen dead-center in frame while the hand and room whip around it.</p></div>
+                <div class="beat"><span class="kicker">Middle Engine</span><p>Cuts to a clean overhead tabletop reveal of the bare metal magic-arm clamp on a wood floor, explaining the physics visually in seconds.</p></div>
+                <div class="beat"><span class="kicker">Payoff / Loop</span><p>Reconnects the simple hardware setup back to the impossible-looking locked-object shot.</p></div>
+              </div>
+
+              <div class="idea-footer">
+                <div class="recipe-col">
+                  <span class="kicker">Your 60s experiment</span>
+                  <p>Clamp a phone onto the AIW cash jar, a coffee cup, or a builder&#x27;s laptop lid so the prop stays motionless dead-center while the room moves behind it.</p>
+                  <input type="text" class="note-input" placeholder="Jot your twist (e.g. AIW EP17 5-4 vote, TV Head story...)" data-note-for="yt-clamp-rig" oninput="saveNote('yt-clamp-rig', this.value)" />
+                </div>
+                <div class="actions">
+                  <button type="button" class="act-btn" data-act="queue" onclick="setStatus('yt-clamp-rig','queue')">Queue</button>
+                  <button type="button" class="act-btn" data-act="save" onclick="setStatus('yt-clamp-rig','save')">Save</button>
+                  <button type="button" class="act-btn" data-act="pass" onclick="setStatus('yt-clamp-rig','pass')">Pass</button>
+                </div>
+              </div>
+            </article>
+            
+            <article class="card " data-day="2026-11-27" data-id="yt-kinetic-optious" data-platform="youtube_shorts" data-effort="Zero-Camera" data-search="bilingual marquee + stark snap contrast kinetic marquee @optious1 motion design studio | kinetic typography brand video breaks the nonstop-stimulation dogma by using sudden stark white silence to make short punchlines hit harder than busy motion. open an ai-news short with 3 seconds of dense layered tweet/headline strips, then hard-cut to 1.5 seconds of pure white screen with 3 black words revealing the real twist. zero-camera visual scout" data-kind="visual">
+              <div class="card-top">
+                <div class="badges">
+                  
+                  <span class="pill plat-yt">YouTube Shorts</span>
+                  <span class="pill">Zero-Camera</span>
+                  <span class="pill mono">36s</span>
+                </div>
+                <span class="ver-line">URL live · 3 real frames · 74.7K views · Feb 2025</span>
+              </div>
+
+              <div class="card-head">
+                <div class="head-copy">
+                  <h3>Bilingual Marquee + Stark Snap</h3>
+                  <p class="meta"><strong>@Optious1</strong> · Motion Design Studio | Kinetic Typography Brand Video</p>
+                </div>
+                <div class="head-links"><a class="link-pill" href="https://www.youtube.com/shorts/TDC7eVrkduY" target="_blank" rel="noopener noreferrer">Watch original ↗</a></div>
+              </div>
+
+              <div class="strip landscape">
+                <figure class="frame" onclick="openLightbox(this)">
+                      <img src="frames/yt-kinetic-optious-f1.jpg" alt="Bilingual Marquee + Stark Snap — Hook (0:03)" />
+                      <figcaption><span class="ts">0:03</span><span>Hook</span></figcaption>
+                    </figure><figure class="frame" onclick="openLightbox(this)">
+                      <img src="frames/yt-kinetic-optious-f2.jpg" alt="Bilingual Marquee + Stark Snap — Turn (0:17)" />
+                      <figcaption><span class="ts">0:17</span><span>Turn</span></figcaption>
+                    </figure><figure class="frame" onclick="openLightbox(this)">
+                      <img src="frames/yt-kinetic-optious-f3.jpg" alt="Bilingual Marquee + Stark Snap — Payoff (0:31)" />
+                      <figcaption><span class="ts">0:31</span><span>Payoff</span></figcaption>
+                    </figure>
+              </div>
+
+              <div class="why-band">
+                <span class="kicker">Why it feels different</span>
+                <p>Breaks the nonstop-stimulation dogma by using sudden stark white silence to make short punchlines hit harder than busy motion.</p>
+              </div>
+
+              <div class="beats">
+                <div class="beat"><span class="kicker">0–3s Open</span><p>Black void stacked with opposing scrolling English and neon-stroke Japanese katakana bands behind a glossy 3D glass cube.</p></div>
+                <div class="beat"><span class="kicker">Middle Engine</span><p>Weaponizes contrast: slams from dense kinetic overload straight into dead-empty pure white frames holding three tiny black words (&#x27;it&#x27;s our turn&#x27;).</p></div>
+                <div class="beat"><span class="kicker">Payoff / Loop</span><p>Resolves the high/low density swings into one crisp typographic takeaway.</p></div>
+              </div>
+
+              <div class="idea-footer">
+                <div class="recipe-col">
+                  <span class="kicker">Your 60s experiment</span>
+                  <p>Open an AI-news Short with 3 seconds of dense layered tweet/headline strips, then hard-cut to 1.5 seconds of pure white screen with 3 black words revealing the real twist.</p>
+                  <input type="text" class="note-input" placeholder="Jot your twist (e.g. AIW EP17 5-4 vote, TV Head story...)" data-note-for="yt-kinetic-optious" oninput="saveNote('yt-kinetic-optious', this.value)" />
+                </div>
+                <div class="actions">
+                  <button type="button" class="act-btn" data-act="queue" onclick="setStatus('yt-kinetic-optious','queue')">Queue</button>
+                  <button type="button" class="act-btn" data-act="save" onclick="setStatus('yt-kinetic-optious','save')">Save</button>
+                  <button type="button" class="act-btn" data-act="pass" onclick="setStatus('yt-kinetic-optious','pass')">Pass</button>
+                </div>
+              </div>
+            </article>
+            
+            <article class="card " data-day="2026-11-27" data-id="yt-ui-isometric" data-platform="youtube_shorts" data-effort="Zero-Camera" data-search="desktop-to-isometric ui stage isometric living ui @whatastory viable - saas explainer video | isometric ui animation turns dry screen recordings into a physical miniature stage by tilting ui into isometric perspective and treating the mouse pointer as the main character. on a tv head product-launch short, show 2 seconds of a real screen, then tilt the benchmark chart and code window into an isometric 2.5d board guided by one oversized pointer. zero-camera visual scout" data-kind="visual">
+              <div class="card-top">
+                <div class="badges">
+                  
+                  <span class="pill plat-yt">YouTube Shorts</span>
+                  <span class="pill">Zero-Camera</span>
+                  <span class="pill mono">68s</span>
+                </div>
+                <span class="ver-line">URL live · 3 real frames · 74.5K views</span>
+              </div>
+
+              <div class="card-head">
+                <div class="head-copy">
+                  <h3>Desktop-to-Isometric UI Stage</h3>
+                  <p class="meta"><strong>@whatastory</strong> · Viable - SaaS Explainer Video | Isometric UI Animation</p>
+                </div>
+                <div class="head-links"><a class="link-pill" href="https://www.youtube.com/shorts/2AWzLDFJXjo" target="_blank" rel="noopener noreferrer">Watch original ↗</a></div>
+              </div>
+
+              <div class="strip landscape">
+                <figure class="frame" onclick="openLightbox(this)">
+                      <img src="frames/yt-ui-isometric-f1.jpg" alt="Desktop-to-Isometric UI Stage — Hook (0:05)" />
+                      <figcaption><span class="ts">0:05</span><span>Hook</span></figcaption>
+                    </figure><figure class="frame" onclick="openLightbox(this)">
+                      <img src="frames/yt-ui-isometric-f2.jpg" alt="Desktop-to-Isometric UI Stage — Turn (0:33)" />
+                      <figcaption><span class="ts">0:33</span><span>Turn</span></figcaption>
+                    </figure><figure class="frame" onclick="openLightbox(this)">
+                      <img src="frames/yt-ui-isometric-f3.jpg" alt="Desktop-to-Isometric UI Stage — Payoff (0:59)" />
+                      <figcaption><span class="ts">0:59</span><span>Payoff</span></figcaption>
+                    </figure>
+              </div>
+
+              <div class="why-band">
+                <span class="kicker">Why it feels different</span>
+                <p>Turns dry screen recordings into a physical miniature stage by tilting UI into isometric perspective and treating the mouse pointer as the main character.</p>
+              </div>
+
+              <div class="beats">
+                <div class="beat"><span class="kicker">0–3s Open</span><p>Over-the-shoulder shot of a real person at an office spreadsheet monitor ringed by floating circular team avatars and tool badges.</p></div>
+                <div class="beat"><span class="kicker">Middle Engine</span><p>Leaves the room behind and tilts flat app panels into a pastel 3D isometric tabletop navigated by an oversized dark cursor actor.</p></div>
+                <div class="beat"><span class="kicker">Payoff / Loop</span><p>Collapses scattered apps and charts into one clean resolved visual state.</p></div>
+              </div>
+
+              <div class="idea-footer">
+                <div class="recipe-col">
+                  <span class="kicker">Your 60s experiment</span>
+                  <p>On a TV Head product-launch Short, show 2 seconds of a real screen, then tilt the benchmark chart and code window into an isometric 2.5D board guided by one oversized pointer.</p>
+                  <input type="text" class="note-input" placeholder="Jot your twist (e.g. AIW EP17 5-4 vote, TV Head story...)" data-note-for="yt-ui-isometric" oninput="saveNote('yt-ui-isometric', this.value)" />
+                </div>
+                <div class="actions">
+                  <button type="button" class="act-btn" data-act="queue" onclick="setStatus('yt-ui-isometric','queue')">Queue</button>
+                  <button type="button" class="act-btn" data-act="save" onclick="setStatus('yt-ui-isometric','save')">Save</button>
+                  <button type="button" class="act-btn" data-act="pass" onclick="setStatus('yt-ui-isometric','pass')">Pass</button>
+                </div>
+              </div>
+            </article>
+            
+          </div>
+          
+            <section class="bot-drop" data-bot-section="2026-11-27">
+              <div class="section-head">
+                <div>
+                  <h2>Format Scout Bot Drop · Format Scout: 27 Nov</h2>
+                  <p class="sub">6 cloud-verified picks from your daily 8 pm IST Grok Bot (click any card to view its frames in Grok)</p>
+                </div>
+                <a class="link-pill" href="https://grok.com/bot/96eed523-adda-403c-90d1-df82b5f85a4b" target="_blank" rel="noopener noreferrer">Open Grok Bot Page ↗</a>
+              </div>
+              <div class="bot-grid">
+                
+            <article class="bot-card" data-day="2026-11-27" data-id="bot-calendar-stage" data-platform="instagram_reels" data-search="calendar as stage @ugc_bysabi ai news month calendar floats over a sea backdrop; cursor taps a date and each schedule block pops out as a live mini video player. grok bot" data-kind="bot">
+              <div class="bot-card-top">
+                <span class="pill plat-ig">IG Reels</span>
+                <span class="pill">AI news</span>
+                <span class="pill mono">8s</span>
+              </div>
+              <h4>Calendar as Stage</h4>
+              <p class="bot-creator">@ugc_bysabi</p>
+              <p class="bot-sum">Month calendar floats over a sea backdrop; cursor taps a date and each schedule block pops out as a live mini video player.</p>
+              <div class="bot-foot">
+                <a class="link-mini" href="https://grok.com/bot/96eed523-adda-403c-90d1-df82b5f85a4b" target="_blank" rel="noopener noreferrer">Open frames in Grok Page ↗</a>
+                <div class="mini-acts">
+                  <button type="button" class="act-btn sm" data-act="queue" onclick="setStatus('bot-calendar-stage','queue')">Queue</button>
+                  <button type="button" class="act-btn sm" data-act="pass" onclick="setStatus('bot-calendar-stage','pass')">Pass</button>
+                </div>
+              </div>
+            </article>
+            
+            <article class="bot-card" data-day="2026-11-27" data-id="bot-sketch-real" data-platform="instagram_reels" data-search="sketch becomes real @madelinevivienne tv head handwritten &#x27;draw my latte&#x27; on an empty shelf, white outline traced on video, hard cut to a real glass standing in the exact spot. grok bot" data-kind="bot">
+              <div class="bot-card-top">
+                <span class="pill plat-ig">IG Reels</span>
+                <span class="pill">TV Head</span>
+                <span class="pill mono">12s</span>
+              </div>
+              <h4>Sketch Becomes Real</h4>
+              <p class="bot-creator">@madelinevivienne</p>
+              <p class="bot-sum">Handwritten &#x27;Draw my latte&#x27; on an empty shelf, white outline traced on video, hard cut to a real glass standing in the exact spot.</p>
+              <div class="bot-foot">
+                <a class="link-mini" href="https://grok.com/bot/96eed523-adda-403c-90d1-df82b5f85a4b" target="_blank" rel="noopener noreferrer">Open frames in Grok Page ↗</a>
+                <div class="mini-acts">
+                  <button type="button" class="act-btn sm" data-act="queue" onclick="setStatus('bot-sketch-real','queue')">Queue</button>
+                  <button type="button" class="act-btn sm" data-act="pass" onclick="setStatus('bot-sketch-real','pass')">Pass</button>
+                </div>
+              </div>
+            </article>
+            
+            <article class="bot-card" data-day="2026-11-27" data-id="bot-fan-wipe" data-platform="instagram_reels" data-search="ceiling fan wipe @charlottelaverickx aiw hyderabad top-down shot on a rug where every pass of a dark ceiling fan blade acts as a physical wipe cutting to a new scene or outfit. grok bot" data-kind="bot">
+              <div class="bot-card-top">
+                <span class="pill plat-ig">IG Reels</span>
+                <span class="pill">AIW Hyderabad</span>
+                <span class="pill mono">14s</span>
+              </div>
+              <h4>Ceiling Fan Wipe</h4>
+              <p class="bot-creator">@charlottelaverickx</p>
+              <p class="bot-sum">Top-down shot on a rug where every pass of a dark ceiling fan blade acts as a physical wipe cutting to a new scene or outfit.</p>
+              <div class="bot-foot">
+                <a class="link-mini" href="https://grok.com/bot/96eed523-adda-403c-90d1-df82b5f85a4b" target="_blank" rel="noopener noreferrer">Open frames in Grok Page ↗</a>
+                <div class="mini-acts">
+                  <button type="button" class="act-btn sm" data-act="queue" onclick="setStatus('bot-fan-wipe','queue')">Queue</button>
+                  <button type="button" class="act-btn sm" data-act="pass" onclick="setStatus('bot-fan-wipe','pass')">Pass</button>
+                </div>
+              </div>
+            </article>
+            
+            <article class="bot-card" data-day="2026-11-27" data-id="bot-chicken-sim" data-platform="youtube_shorts" data-search="two-counter destruction sim @infiniteslice01 ai news 3d roast chicken sliced ~1,000 times while two counters (cuts and cubes) climb toward 16 million cubes, zero face and zero voice. grok bot" data-kind="bot">
+              <div class="bot-card-top">
+                <span class="pill plat-yt">YT Shorts</span>
+                <span class="pill">AI news</span>
+                <span class="pill mono">73s</span>
+              </div>
+              <h4>Two-Counter Destruction Sim</h4>
+              <p class="bot-creator">@InfiniteSlice01</p>
+              <p class="bot-sum">3D roast chicken sliced ~1,000 times while two counters (CUTS and CUBES) climb toward 16 million cubes, zero face and zero voice.</p>
+              <div class="bot-foot">
+                <a class="link-mini" href="https://grok.com/bot/96eed523-adda-403c-90d1-df82b5f85a4b" target="_blank" rel="noopener noreferrer">Open frames in Grok Page ↗</a>
+                <div class="mini-acts">
+                  <button type="button" class="act-btn sm" data-act="queue" onclick="setStatus('bot-chicken-sim','queue')">Queue</button>
+                  <button type="button" class="act-btn sm" data-act="pass" onclick="setStatus('bot-chicken-sim','pass')">Pass</button>
+                </div>
+              </div>
+            </article>
+            
+            <article class="bot-card" data-day="2026-11-27" data-id="bot-map-props" data-platform="youtube_shorts" data-search="map with literal props @geoglobetales aiw hyderabad world map slides in, &#x27;chile&#x27; pops up, and a real hand drops a literal red chili pepper onto the country as the visual pun hook. grok bot" data-kind="bot">
+              <div class="bot-card-top">
+                <span class="pill plat-yt">YT Shorts</span>
+                <span class="pill">AIW Hyderabad</span>
+                <span class="pill mono">81s</span>
+              </div>
+              <h4>Map With Literal Props</h4>
+              <p class="bot-creator">@GeoGlobeTales</p>
+              <p class="bot-sum">World map slides in, &#x27;Chile&#x27; pops up, and a real hand drops a literal red chili pepper onto the country as the visual pun hook.</p>
+              <div class="bot-foot">
+                <a class="link-mini" href="https://grok.com/bot/96eed523-adda-403c-90d1-df82b5f85a4b" target="_blank" rel="noopener noreferrer">Open frames in Grok Page ↗</a>
+                <div class="mini-acts">
+                  <button type="button" class="act-btn sm" data-act="queue" onclick="setStatus('bot-map-props','queue')">Queue</button>
+                  <button type="button" class="act-btn sm" data-act="pass" onclick="setStatus('bot-map-props','pass')">Pass</button>
+                </div>
+              </div>
+            </article>
+            
+            <article class="bot-card" data-day="2026-11-27" data-id="bot-flat-hero-3d" data-platform="youtube_shorts" data-search="flat hero, 3d world @ricksclips3000 tv head paper-thin 2d stick figure placed inside realistic 3d environments (canyon tracks, train station) with crisp one-word captions. grok bot" data-kind="bot">
+              <div class="bot-card-top">
+                <span class="pill plat-yt">YT Shorts</span>
+                <span class="pill">TV Head</span>
+                <span class="pill mono">65s</span>
+              </div>
+              <h4>Flat Hero, 3D World</h4>
+              <p class="bot-creator">@RicksClips3000</p>
+              <p class="bot-sum">Paper-thin 2D stick figure placed inside realistic 3D environments (canyon tracks, train station) with crisp one-word captions.</p>
+              <div class="bot-foot">
+                <a class="link-mini" href="https://grok.com/bot/96eed523-adda-403c-90d1-df82b5f85a4b" target="_blank" rel="noopener noreferrer">Open frames in Grok Page ↗</a>
+                <div class="mini-acts">
+                  <button type="button" class="act-btn sm" data-act="queue" onclick="setStatus('bot-flat-hero-3d','queue')">Queue</button>
+                  <button type="button" class="act-btn sm" data-act="pass" onclick="setStatus('bot-flat-hero-3d','pass')">Pass</button>
+                </div>
+              </div>
+            </article>
+            
+              </div>
+            </section>
+            
+        </div>
+        
+  <div id="empty" class="empty-state hidden">No video ideas match this filter yet. Click "Queue" on any card to build your shoot list.</div>
+</div>
+
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <div class="lightbox-inner">
+    <img id="lb-img" src="" alt="" />
+    <div class="lightbox-cap" id="lb-cap"></div>
+  </div>
+</div>
+
+<script>
+  const STATE_KEY = 'format_studio_state_v1';
+  let activeDay = '2026-11-27';
+  let activeFilter = 'all';
+
+  function loadState() {
+    try { return JSON.parse(localStorage.getItem(STATE_KEY) || '{"status":{},"notes":{}}'); }
+    catch { return { status: {}, notes: {} }; }
+  }
+  function saveState(st) {
+    try { localStorage.setItem(STATE_KEY, JSON.stringify(st)); } catch {}
+  }
+
+  function syncUI() {
+    const st = loadState();
+    let qCount = 0;
+    document.querySelectorAll('[data-id]').forEach(el => {
+      const id = el.dataset.id;
+      const cur = st.status[id] || '';
+      if (cur === 'queue') qCount++;
+      el.dataset.status = cur;
+      el.querySelectorAll('.act-btn').forEach(b => b.classList.toggle('selected', b.dataset.act === cur));
+    });
+    document.querySelectorAll('.note-input').forEach(inp => {
+      const id = inp.dataset.noteFor;
+      if (document.activeElement !== inp) inp.value = st.notes[id] || '';
+    });
+    document.getElementById('kpi-queued').textContent = qCount;
+    document.getElementById('tab-q').textContent = qCount;
+    applyFilters();
+  }
+
+  function setStatus(id, val) {
+    const st = loadState();
+    if (st.status[id] === val) delete st.status[id];
+    else st.status[id] = val;
+    saveState(st);
+    syncUI();
+  }
+
+  function saveNote(id, val) {
+    const st = loadState();
+    if (!val.trim()) delete st.notes[id];
+    else st.notes[id] = val;
+    saveState(st);
+  }
+
+  function selectDay(day) {
+    activeDay = day;
+    document.querySelectorAll('.day-pill').forEach(p => p.classList.toggle('active', p.dataset.day === day));
+    document.querySelectorAll('.day-pane').forEach(p => p.classList.toggle('hidden', p.dataset.dayPane !== day));
+    applyFilters();
+  }
+
+  function setFilter(f) {
+    activeFilter = f;
+    document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.filter === f));
+    applyFilters();
+  }
+
+  function applyFilters() {
+    const q = (document.getElementById('search').value || '').trim().toLowerCase();
+    const pane = document.querySelector(`.day-pane[data-day-pane="${activeDay}"]`);
+    if (!pane) return;
+
+    let visibleCount = 0;
+    let visibleBot = 0;
+
+    pane.querySelectorAll('[data-id]').forEach(el => {
+      const kind = el.dataset.kind;
+      const plat = el.dataset.platform;
+      const st = el.dataset.status || '';
+      const blob = el.dataset.search || '';
+      let ok = true;
+      if (activeFilter === 'instagram_reels' || activeFilter === 'youtube_shorts') ok = plat === activeFilter;
+      else if (activeFilter === 'bot') ok = kind === 'bot';
+      else if (activeFilter === 'queue') ok = st === 'queue';
+      if (ok && q) ok = blob.includes(q);
+      el.classList.toggle('hidden', !ok);
+      if (ok) {
+        visibleCount++;
+        if (kind === 'bot') visibleBot++;
+      }
+    });
+
+    const botSec = pane.querySelector('[data-bot-section]');
+    if (botSec) botSec.classList.toggle('hidden', visibleBot === 0);
+    document.getElementById('empty').classList.toggle('hidden', visibleCount > 0);
+  }
+
+  function copyShootList() {
+    const st = loadState();
+    const lines = ['# Video Shoot Queue (' + activeDay + ')'];
+    document.querySelectorAll('[data-id]').forEach(el => {
+      const id = el.dataset.id;
+      if (st.status[id] === 'queue') {
+        const titleEl = el.querySelector('h3, h4');
+        const name = titleEl ? titleEl.textContent.trim() : id;
+        const note = st.notes[id] ? ' — Twist: ' + st.notes[id] : '';
+        lines.push('- ' + name + note);
+      }
+    });
+    const text = lines.length > 1 ? lines.join('\n') : 'No formats queued yet. Click Queue on any card first.';
+    const toast = document.getElementById('toast');
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => {
+        toast.textContent = lines.length > 1 ? 'Copied shoot queue (' + (lines.length - 1) + ' ideas) to clipboard.' : text;
+        setTimeout(() => toast.textContent = '', 3000);
+      }).catch(() => { toast.textContent = text; });
+    } else {
+      toast.textContent = text;
+    }
+  }
+
+  function openLightbox(fig) {
+    const img = fig.querySelector('img');
+    const cap = fig.querySelector('figcaption');
+    document.getElementById('lb-img').src = img.src;
+    document.getElementById('lb-cap').textContent = img.alt + (cap ? ' · ' + cap.innerText : '');
+    document.getElementById('lightbox').classList.add('open');
+  }
+  function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('open');
+  }
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+
+  syncUI();
+</script>
+</body>
+</html>

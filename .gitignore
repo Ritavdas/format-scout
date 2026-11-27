@@ -4,5 +4,5 @@ tmp_videos/
 artifacts/
 data/
 decisions.tsv
-index.html
-hub-standalone.html
+/index.html
+/hub-standalone.html
